@@ -692,6 +692,27 @@ export const projects = [
   },
   {
     category: "design",
+    name: t("Microturbina Wren MW54 · anatomía", "Wren MW54 micro-turbine · anatomy"),
+    year: "2026",
+    // Pagina aparte (public/lab/mw54/), generada en el repo mw54-anatomy: su
+    // WebGL y su bucle no compiten con las escenas de esta pagina.
+    href: "/lab/mw54/",
+    hrefLabel: t("Abrir la figura interactiva", "Open the interactive figure"),
+    desc: t(
+      "Figura isométrica interactiva de una microturbina de aeromodelismo: Ø87 mm, compresor radial de 54 mm y 160.000 rpm. Se despieza a lo largo del eje, simula el montaje en el orden real, arranca con la bujía y muestra el aire entrando por la toma y el chorro caliente saliendo por la tobera. Una tabla compara en vivo la temperatura de cada pieza con su límite de servicio y su punto de fusión: por eso el aluminio sólo vive delante y detrás manda el Inconel.",
+      "Interactive isometric figure of a model-aircraft micro-turbine: Ø87 mm, 54 mm radial compressor and 160,000 rpm. It comes apart along its axis, simulates assembly in the real order, starts on its glow plug and shows air entering the intake and the hot jet leaving the nozzle. A live table compares each part's temperature with its service limit and melting point: that is why aluminium only lives at the front and Inconel rules the back."
+    ),
+    tags: [t("Análisis de materiales", "Materials Analysis"), t("Termodinámica", "Thermodynamics"), "SVG", "WebGL", t("Despiece", "Exploded View")],
+    mediaLado: true,
+    media: [{
+      src: "/images/mw54-anatomia.webp",
+      href: "/lab/mw54/",
+      cta: t("Abrir la figura interactiva", "Open the interactive figure"),
+      alt: t("La microturbina MW54 en su banco de ensayo, con el aire entrando por la toma y el chorro saliendo por la tobera", "The MW54 micro-turbine on its test bench, with air entering the intake and the jet leaving the nozzle"),
+    }],
+  },
+  {
+    category: "design",
     name: t("Sistema de empaque protector para drones", "Protective Drone Packaging System"),
     href: "https://uniagustiniana17.autodesk360.com/g/shares/SH90d2dQT28d5b6028117e820082acb8bb2b",
     hrefLabel: t("Explorar modelo 3D en Autodesk", "Explore 3D model in Autodesk"),

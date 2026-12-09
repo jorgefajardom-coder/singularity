@@ -3,6 +3,7 @@ import { site, ui } from "../data/content";
 import { useLang, LangToggle } from "../lib/i18n";
 import MusicPlayer from "./MusicPlayer";
 import { enlaceCorreo } from "../lib/correo";
+import { enlaceWhatsApp, WhatsAppIcono } from "./WhatsApp";
 
 /**
  * Barra fija, visible en todo momento.
@@ -72,6 +73,7 @@ export default function Nav() {
   }, []);
 
   return (
+    <>
     <header className="nav" data-on-paper={onPaper ? "true" : "false"}>
       {/* El nombre completo donde cabe; el monograma cuando la barra se
           estrecha. Las dos formas van en el DOM y las alterna el CSS, para no
@@ -99,6 +101,10 @@ export default function Nav() {
         {/* Abre el correo, no baja a Hablemos (Jorge, 26-09-2026): Gmail en
             computador, la app de correo en el telefono (ver lib/correo.js).
             El formulario sigue abajo para quien baje hasta el. */}
+        {/* WhatsApp va primero y el correo despues (Jorge, 08-12-2026). */}
+        <a className="btn nav__whatsapp" {...enlaceWhatsApp} aria-label={`WhatsApp ${site.whatsapp.visible}`}>
+          <WhatsAppIcono />
+        </a>
         <a className="btn nav__contacto" {...enlaceCorreo(site.email, { asunto: "Portafolio" })} aria-label={tr(ui.contactCta)}>
           <span className="nav__contacto-texto" aria-hidden="true">{tr(ui.contactCta)}</span>
           <svg className="nav__contacto-icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -108,5 +114,15 @@ export default function Nav() {
         </a>
       </div>
     </header>
+
+    {/* Por debajo de 720 px el circulo de WhatsApp no cabe en la barra (la
+        capsula va centrada en la pantalla y a los lados no queda sitio): se
+        esconde ahi y aparece este, flotando abajo a la derecha (Jorge,
+        08-12-2026). Fuera del <header> para que `fixed` sea de la ventana.
+        Lo muestra global.css, junto a `.nav__whatsapp`. */}
+    <a className="btn whatsapp-flota" {...enlaceWhatsApp} aria-label={`WhatsApp ${site.whatsapp.visible}`}>
+      <WhatsAppIcono size={26} />
+    </a>
+    </>
   );
 }

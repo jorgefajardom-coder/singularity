@@ -8,6 +8,7 @@ import { useLang } from "../lib/i18n";
 import { GhostHeading } from "./ui";
 import SplitText from "./SplitText";
 import { enlaceCorreo } from "../lib/correo";
+import { enlaceWhatsApp, WhatsAppIcono } from "./WhatsApp";
 
 /** El mismo mensaje ya escrito, para el enlace de respaldo. */
 function comoCorreo(data) {
@@ -95,9 +96,22 @@ export default function Contact() {
               {tr(sections.contact.heading)}
             </GhostHeading>
 
-            <a className="contact__mail" {...enlaceCorreo(site.email)}>
-              {site.email}
-            </a>
+            {/* WhatsApp primero y el correo debajo; la capsula mide lo mismo
+                que el correo (Jorge, 08-12-2026): la rejilla les da a los dos
+                el ancho del mas largo. */}
+            <div className="contact__canales">
+              <a className="contact__whatsapp" {...enlaceWhatsApp} aria-label={`WhatsApp ${site.whatsapp.visible}`}>
+                <WhatsAppIcono />
+                {/* Solo logo y numero: con "WhatsApp ·" delante la capsula
+                    quedaba mas ancha que el correo en todo ancho por debajo
+                    de ~1200 px (el correo va a 1,8vw). El logo ya lo dice. */}
+                <span aria-hidden="true">{site.whatsapp.visible}</span>
+              </a>
+
+              <a className="contact__mail" {...enlaceCorreo(site.email)}>
+                {site.email}
+              </a>
+            </div>
 
             <SplitText className="contact__note" variant="scrub">
               {tr(sections.contact.note)}

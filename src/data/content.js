@@ -54,6 +54,9 @@ export const site = {
     "Technical Product Manager · Mechatronics Engineer"
   ),
   email: "j.andres.f.mora@gmail.com",
+  // WhatsApp Business (Jorge, 08-12-2026). `numero` va sin "+" ni espacios,
+  // como lo pide wa.me; `visible` es como se lee en la pagina.
+  whatsapp: { numero: "573232705631", visible: "+57 323 270 5631" },
   // El formulario de Contacto envia aqui (Google Apps Script en la cuenta de
   // Jorge, 26-09-2026): el script manda el mensaje a su Gmail. Es publica a
   // proposito; solo sirve para escribirle a el y el script filtra bots y
@@ -924,6 +927,24 @@ export const certifications = {
           title: t("MATLAB Onramp", "MATLAB Onramp"),
           issuer: t("MathWorks", "MathWorks"),
           href: "https://matlabacademy.mathworks.com/progress/share/certificate.html?id=34b26b0a-037d-44df-98b7-54308746dc96&",
+        },
+      ],
+    },
+    {
+      // Tercera constelacion, con el mismo motivo (Jorge, 08-12-2026): un
+      // trofeo. El enlace lleva a la tesis en el repositorio de la universidad.
+      label: t("Premios", "Awards"),
+      figure: "trofeo",
+      items: [
+        {
+          title: t("Mención por mejor monografía", "Best Monograph Award"),
+          issuer: t("Gimnasio Campestre Cristiano · Educación anticorrupción", "Gimnasio Campestre Cristiano · Anti-corruption education"),
+        },
+        {
+          // Sin nombre ni ficha: lo ven al abrir el enlace (Jorge, 08-12-2026).
+          title: t("Tesis laureada", "Laureate thesis"),
+          issuer: t("Universitaria Agustiniana · Ingeniería Mecatrónica", "Universitaria Agustiniana · Mechatronics Engineering"),
+          href: "https://repositorio.uniagustiniana.edu.co/items/960b1ce3-dcc7-4852-acca-996a1812a203",
         },
       ],
     },

@@ -73,6 +73,40 @@ const FIGURAS = {
     // Cometas: el canto del disco y la estrella de dentro.
     recorridos: [[6, 7, 8, 9, 10, 11, 12, 13, 2, 14, 6], [3, 16, 18, 15, 17, 3]],
   },
+  // Trofeo (Premios, Jorge 08-12-2026): copa curva con asas redondeadas, pie
+  // con nudo, base de dos alturas y una rama de laurel a cada lado (la tesis
+  // es laureada). Dentro de la copa, una estrella de cinco puntas rellena
+  // como la de la medalla. En orden: I en el extremo izquierdo del borde (la
+  // mencion de 2020), II en la punta de la estrella (la tesis, la mas
+  // reciente, la que late) y un III futuro en el extremo derecho. Los
+  // numerales del borde van por fuera, arriba, para no caer dentro de la copa.
+  trofeo: {
+    slots: [[20, 4, -4, -3.4], [50, 12], [80, 4, 4, -3.4]],
+    menores: [
+      [22, 16], [28, 28], [38, 37], [50, 40], [62, 37], [72, 28], [78, 16], // 3-9 copa
+      [9, 6], [5, 14], [9, 22], [91, 6], [95, 14], [91, 22], // 10-15 asas
+      [50, 48], [50, 57], // 16-17 pie
+      [40, 57], [60, 57], [36, 64], [64, 64], [30, 64], [70, 64], [30, 72], [70, 72], // 18-25 base
+      [57.6, 17.5], [54.7, 26.5], [45.3, 26.5], [42.4, 17.5], // 26-29 estrella
+      [24, 76], [13, 70], [6, 60], [3, 49], [4, 38], // 30-34 laurel izquierdo
+      [6, 71], [-1, 58], [-4, 46], // 35-37 sus hojas
+      [76, 76], [87, 70], [94, 60], [97, 49], [96, 38], // 38-42 laurel derecho
+      [94, 71], [101, 58], [104, 46], // 43-45 sus hojas
+    ],
+    trazos: [
+      [0, 2],
+      [0, 3], [3, 4], [4, 5], [5, 6], [2, 9], [9, 8], [8, 7], [7, 6],
+      [0, 10], [10, 11], [11, 12], [12, 4], [2, 13], [13, 14], [14, 15], [15, 8],
+      [6, 16], [16, 17], [18, 17], [17, 19], [18, 20], [19, 21],
+      [22, 20], [20, 21], [21, 23], [22, 24], [23, 25], [24, 25],
+      [30, 31], [31, 32], [32, 33], [33, 34], [31, 35], [32, 36], [33, 37],
+      [38, 39], [39, 40], [40, 41], [41, 42], [39, 43], [40, 44], [41, 45],
+      [1, 27], [27, 29], [29, 26], [26, 28], [28, 1],
+    ],
+    relleno: [1, 27, 29, 26, 28],
+    // Cometas: el contorno de la copa, la estrella de dentro y un laurel.
+    recorridos: [[0, 2, 9, 8, 7, 6, 5, 4, 3, 0], [1, 27, 29, 26, 28, 1], [30, 31, 32, 33, 34]],
+  },
 };
 
 /**
@@ -164,8 +198,9 @@ export default function Certifications() {
         <div className="constels">
           {groups.map((g, i) => (
             <Constelacion key={i} label={tr(g.label)} figura={FIGURAS[g.figure] ?? FIGURAS.birrete} items={g.items}>
-              {/* La burbuja a LinkedIn cierra la ultima leyenda (bajo MATLAB
-                  Onramp), no la pagina: se lee como el paso siguiente. */}
+              {/* La burbuja a LinkedIn cierra la ultima leyenda (desde el
+                  08-12-2026, la de Premios), no la pagina: se lee como el
+                  paso siguiente. */}
               {linkedin && i === groups.length - 1 ? (
                 <div className="certs__mas">
                   <a className="proj__live" href={linkedin} target="_blank" rel="noreferrer noopener">

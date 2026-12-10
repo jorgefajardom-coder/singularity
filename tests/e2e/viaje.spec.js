@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { LENTO, entrar, esMovil, perderGpu, sinGpuYa } from "./comun.js";
 
+// Posicion de la Celda autonoma en la lista de Proyectos (src/data/content.js). Si se anade o
+// se mueve un proyecto por delante, hay que subirla: el id de cada ficha es su posicion.
+const CELDA = 3;
+
 /**
  * EL VIAJE DEL AGUJERO Y LO QUE VA PEGADO A EL.
  *
@@ -217,7 +221,7 @@ function sinVibrar(muestras) {
 test("abrir y cerrar Proyectos no hace vibrar el scroll", async ({ page }) => {
   test.setTimeout(120_000 * LENTO);
   await entrar(page);
-  const selector = "#proj-btn-2";
+  const selector = `#proj-btn-${CELDA}`;
   const boton = page.locator(selector);
   await boton.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1500);
@@ -318,11 +322,11 @@ test("dron y celda enseñan el mismo aviso de carga", async ({ page }, info) => 
     await expect(aviso).toHaveAttribute("role", "status");
   };
   await comprobar(dron.locator('[data-testid="loader-3d"]').first());
-  await page.locator("#proj-btn-2").click();
+  await page.locator(`#proj-btn-${CELDA}`).click();
   // Por la ficha y no por `.modelo`: el hueco que espera al chunk y el visor
   // de verdad son dos nodos distintos, y los dos tienen que llevar el aviso.
-  const celda = page.locator("#proj-panel-2");
-  await page.locator("#proj-btn-2").scrollIntoViewIfNeeded();
+  const celda = page.locator(`#proj-panel-${CELDA}`);
+  await page.locator(`#proj-btn-${CELDA}`).scrollIntoViewIfNeeded();
   await comprobar(celda.locator('[data-testid="loader-3d"]').first());
 });
 

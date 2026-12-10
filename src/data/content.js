@@ -695,6 +695,27 @@ export const projects = [
   },
   {
     category: "design",
+    name: t("Microturbina Wren MW54 · anatomía", "Wren MW54 micro-turbine · anatomy"),
+    year: "2026",
+    // Pagina aparte (public/lab/mw54/), generada en el repo mw54-anatomy: su
+    // WebGL y su bucle no compiten con las escenas de esta pagina.
+    href: "/lab/mw54/",
+    hrefLabel: t("Abrir la figura interactiva", "Open the interactive figure"),
+    desc: t(
+      "Figura isométrica interactiva de una microturbina de aeromodelismo: Ø87 mm, compresor radial de 54 mm y 160.000 rpm. Se despieza a lo largo del eje, simula el montaje en el orden real, arranca con la bujía y muestra el aire entrando por la toma y el chorro caliente saliendo por la tobera. Una tabla compara en vivo la temperatura de cada pieza con su límite de servicio y su punto de fusión: por eso el aluminio sólo vive delante y detrás manda el Inconel.",
+      "Interactive isometric figure of a model-aircraft micro-turbine: Ø87 mm, 54 mm radial compressor and 160,000 rpm. It comes apart along its axis, simulates assembly in the real order, starts on its glow plug and shows air entering the intake and the hot jet leaving the nozzle. A live table compares each part's temperature with its service limit and melting point: that is why aluminium only lives at the front and Inconel rules the back."
+    ),
+    tags: [t("Análisis de materiales", "Materials Analysis"), t("Termodinámica", "Thermodynamics"), "SVG", "WebGL", t("Despiece", "Exploded View")],
+    mediaLado: true,
+    media: [{
+      src: "/images/mw54-anatomia.webp",
+      href: "/lab/mw54/",
+      cta: t("Abrir la figura interactiva", "Open the interactive figure"),
+      alt: t("La microturbina MW54 en su banco de ensayo, con el aire entrando por la toma y el chorro saliendo por la tobera", "The MW54 micro-turbine on its test bench, with air entering the intake and the jet leaving the nozzle"),
+    }],
+  },
+  {
+    category: "design",
     name: t("Sistema de empaque protector para drones", "Protective Drone Packaging System"),
     href: "https://uniagustiniana17.autodesk360.com/g/shares/SH90d2dQT28d5b6028117e820082acb8bb2b",
     hrefLabel: t("Explorar modelo 3D en Autodesk", "Explore 3D model in Autodesk"),
@@ -789,6 +810,32 @@ export const projects = [
       // ruta del robot, pasa a la capa de gas con la fuga y se cierra.
       { src: "/videos/spot-micro-cueva.mp4", poster: "/images/spot-micro-cueva-poster.webp", title: t("La cueva reconstruida: roca, gas y cierre", "The reconstructed cave: rock, gas and closing") },
     ],
+  },
+  {
+    category: "software",
+    name: t("Mars God's Eye · NASA Space Apps", "Mars God's Eye · NASA Space Apps"),
+    year: "2026",
+    // La demo va primero: es lo que se puede ver sin leer codigo.
+    href: "https://jorgefajardom-coder.github.io/NASA-GODS-EYE-/",
+    hrefLabel: t("Ver la demo", "View the demo"),
+    links: [
+      { href: "https://github.com/jorgefajardom-coder/NASA-GODS-EYE-", label: t("Ver el repositorio", "View the repository") },
+    ],
+    desc: t(
+      "Planificador de misión y visor 3D de superficie marciana para NASA Space Apps 2026 (equipo «Houston, We Have a Bug!»). Usa terreno orbital real de la NASA y el USGS en el cráter Jezero, guarda su incertidumbre y propone rutas rápidas o seguras que comprueban tiempo, energía y oxígeno de ida, trabajo y vuelta, con reserva. Si una observación contradice el mapa, detiene al astronauta, cancela la ruta y replanifica desde donde está con lo que le queda. Todo se graba y se reproduce en el navegador, sin servidor, con ROS 2 detrás. Es un prototipo que reproduce corridas grabadas con datos simulados, no una misión en vivo.",
+      "Mission planner and 3D viewer for the Martian surface, built for NASA Space Apps 2026 (team “Houston, We Have a Bug!”). It uses real NASA and USGS orbital terrain at Jezero crater, keeps its uncertainty and proposes fast or safe routes that check time, energy and oxygen for the way out, the work and the way back, with a reserve. When an observation contradicts the map, it stops the astronaut, cancels the route and replans from where they stand with what they have left. Everything is recorded and replayed in the browser, with no server, on a ROS 2 backbone. It is a prototype that replays recorded runs with simulated data, not a live mission."
+    ),
+    tags: ["Python", "TypeScript", "ROS 2", "Three.js", "NASA Mars data", t("Planificación de rutas", "Route Planning"), t("Simulación 3D", "3D Simulation")],
+    mediaLado: true,
+    media: [{
+      src: "/images/nasa-gods-eye-poster.webp",
+      // El selector de zonas del visor, grabado en el visor real: el globo de
+      // Marte pasa por las seis zonas (sin sonido, 2,8 MB).
+      video: "/videos/nasa-gods-eye-zonas.mp4",
+      href: "https://jorgefajardom-coder.github.io/NASA-GODS-EYE-/",
+      cta: t("Abrir el visor", "Open the viewer"),
+      alt: t("El globo de Marte del visor girando por las seis zonas de misión, con la tarjeta de cada una: Jezero, Gale, Meridiani Planum y más", "The viewer's Mars globe turning through the six mission zones, with each one's card: Jezero, Gale, Meridiani Planum and more"),
+    }],
   },
   {
     category: "software",

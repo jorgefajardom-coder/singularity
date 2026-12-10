@@ -447,7 +447,7 @@ export default function Projects() {
                       {p.href || p.links?.length ? (
                         <div className="proj__links">
                           {p.href ? (
-                            <a className="proj__live" href={p.href} target="_blank" rel="noreferrer noopener">
+                            <a className="proj__live" href={asset(p.href)} target="_blank" rel="noreferrer noopener">
                               {tr(p.hrefLabel || (p.href.includes("github.com") ? ui.viewRepo : ui.viewProject))}
                             </a>
                           ) : null}
@@ -474,7 +474,7 @@ export default function Projects() {
                         un bucle mudo de la demo (solo con la ficha abierta, y
                         quieto si el visitante pide menos movimiento). */}
                     {lado?.href ? (
-                      <a className="proj__lado proj__lado--demo" href={lado.href} target="_blank" rel="noreferrer noopener">
+                      <a className="proj__lado proj__lado--demo" href={asset(lado.href)} target="_blank" rel="noreferrer noopener">
                         {lado.video && isOpen && !prefersReducedMotion() ? (
                           <video src={asset(lado.video)} poster={asset(lado.src)} autoPlay muted loop playsInline
                             preload="auto" aria-label={lado.alt ? tr(lado.alt) : name} />

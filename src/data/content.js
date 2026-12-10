@@ -813,6 +813,32 @@ export const projects = [
   },
   {
     category: "software",
+    name: t("Mars God's Eye · NASA Space Apps", "Mars God's Eye · NASA Space Apps"),
+    year: "2026",
+    // La demo va primero: es lo que se puede ver sin leer codigo.
+    href: "https://jorgefajardom-coder.github.io/NASA-GODS-EYE-/",
+    hrefLabel: t("Ver la demo", "View the demo"),
+    links: [
+      { href: "https://github.com/jorgefajardom-coder/NASA-GODS-EYE-", label: t("Ver el repositorio", "View the repository") },
+    ],
+    desc: t(
+      "Planificador de misión y visor 3D de superficie marciana para NASA Space Apps 2026 (equipo «Houston, We Have a Bug!»). Usa terreno orbital real de la NASA y el USGS en el cráter Jezero, guarda su incertidumbre y propone rutas rápidas o seguras que comprueban tiempo, energía y oxígeno de ida, trabajo y vuelta, con reserva. Si una observación contradice el mapa, detiene al astronauta, cancela la ruta y replanifica desde donde está con lo que le queda. Todo se graba y se reproduce en el navegador, sin servidor, con ROS 2 detrás. Es un prototipo que reproduce corridas grabadas con datos simulados, no una misión en vivo.",
+      "Mission planner and 3D viewer for the Martian surface, built for NASA Space Apps 2026 (team “Houston, We Have a Bug!”). It uses real NASA and USGS orbital terrain at Jezero crater, keeps its uncertainty and proposes fast or safe routes that check time, energy and oxygen for the way out, the work and the way back, with a reserve. When an observation contradicts the map, it stops the astronaut, cancels the route and replans from where they stand with what they have left. Everything is recorded and replayed in the browser, with no server, on a ROS 2 backbone. It is a prototype that replays recorded runs with simulated data, not a live mission."
+    ),
+    tags: ["Python", "TypeScript", "ROS 2", "Three.js", "NASA Mars data", t("Planificación de rutas", "Route Planning"), t("Simulación 3D", "3D Simulation")],
+    mediaLado: true,
+    media: [{
+      src: "/images/nasa-gods-eye-poster.webp",
+      // El selector de zonas del visor, grabado en el visor real: el globo de
+      // Marte pasa por las seis zonas (sin sonido, 2,8 MB).
+      video: "/videos/nasa-gods-eye-zonas.mp4",
+      href: "https://jorgefajardom-coder.github.io/NASA-GODS-EYE-/",
+      cta: t("Abrir el visor", "Open the viewer"),
+      alt: t("El globo de Marte del visor girando por las seis zonas de misión, con la tarjeta de cada una: Jezero, Gale, Meridiani Planum y más", "The viewer's Mars globe turning through the six mission zones, with each one's card: Jezero, Gale, Meridiani Planum and more"),
+    }],
+  },
+  {
+    category: "software",
     name: t("Caja Negra", "Caja Negra"),
     year: "2026",
     // La demo va primero: es lo que se puede ver sin leer codigo.

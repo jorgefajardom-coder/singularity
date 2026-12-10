@@ -5,6 +5,7 @@ const PropsView = lazy(() =>
   import("../three/Props3D").then((m) => ({ default: m.PropsView }))
 );
 import { useLang } from "../lib/i18n";
+import { asset } from "../lib/asset";
 import { GhostHeading } from "./ui";
 
 /**
@@ -330,7 +331,7 @@ function Constelacion({ label, items, figura, children }) {
                   onFocus={(e) => { setActivo(i); if (ficha) orientar(e.currentTarget); }}
                   onBlur={() => setActivo(-1)}
                   {...(c.href
-                    ? { href: c.href, target: "_blank", rel: "noreferrer noopener" }
+                    ? { href: asset(c.href), target: "_blank", rel: "noreferrer noopener" }
                     : ficha
                       ? { tabIndex: 0 }
                       : {})}

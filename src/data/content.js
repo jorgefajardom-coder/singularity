@@ -995,6 +995,13 @@ export const certifications = {
           issuer: t("Universitaria Agustiniana · Ingeniería Mecatrónica", "Universitaria Agustiniana · Mechatronics Engineering"),
           href: "https://repositorio.uniagustiniana.edu.co/items/960b1ce3-dcc7-4852-acca-996a1812a203",
         },
+        {
+          // El tercer hueco que el trofeo dejaba libre. Reconocimiento de
+          // participacion del reto de noviembre de 2026; el PDF va en /public/docs.
+          title: t("Galactic Problem Solver", "Galactic Problem Solver"),
+          issuer: t("NASA Space Apps Challenge 2026", "NASA Space Apps Challenge 2026"),
+          href: "/docs/nasa-space-apps-2026-certificado.pdf",
+        },
       ],
     },
   ],

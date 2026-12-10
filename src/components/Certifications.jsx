@@ -55,11 +55,12 @@ const FIGURAS = {
   // Medalla: dos cintas (cada una una banda, con sus dos cantos) que bajan
   // en V hasta el disco, y dentro del disco una estrella de cinco puntas.
   // I y II en las puntas de las cintas, III en el canto del disco y IV en la
-  // punta de la estrella.
+  // punta de la estrella. V (la mas reciente) en la esquina de la cinta izquierda:
+  // era la primera estrella menor, asi que los indices de los trazos no cambian.
   medalla: {
-    slots: [[18, 2], [82, 2], [31.9, 49.1, -5.5, 1.2], [50, 46.5]],
+    slots: [[18, 2], [82, 2], [31.9, 49.1, -5.5, 1.2], [50, 46.5], [31, 2]],
     menores: [
-      [31, 2], [69, 2],
+      [69, 2],
       [50, 36], [61.2, 39.6], [68.1, 49.1], [68.1, 60.9], [61.2, 70.4], [50, 74], [38.8, 70.4], [31.9, 60.9], [38.8, 39.6],
       [58.1, 52.4], [55, 61.9], [45, 61.9], [41.9, 52.4],
     ],

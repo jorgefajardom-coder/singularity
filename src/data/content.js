@@ -822,8 +822,8 @@ export const projects = [
       { href: "https://github.com/jorgefajardom-coder/NASA-GODS-EYE-", label: t("Ver el repositorio", "View the repository") },
     ],
     desc: t(
-      "Planificador de misión y visor 3D de superficie marciana para NASA Space Apps 2026 (equipo «Houston, We Have a Bug!»). Usa terreno orbital real de la NASA y el USGS en el cráter Jezero, guarda su incertidumbre y propone rutas rápidas o seguras que comprueban tiempo, energía y oxígeno de ida, trabajo y vuelta, con reserva. Si una observación contradice el mapa, detiene al astronauta, cancela la ruta y replanifica desde donde está con lo que le queda. Todo se graba y se reproduce en el navegador, sin servidor, con ROS 2 detrás. Es un prototipo que reproduce corridas grabadas con datos simulados, no una misión en vivo.",
-      "Mission planner and 3D viewer for the Martian surface, built for NASA Space Apps 2026 (team “Houston, We Have a Bug!”). It uses real NASA and USGS orbital terrain at Jezero crater, keeps its uncertainty and proposes fast or safe routes that check time, energy and oxygen for the way out, the work and the way back, with a reserve. When an observation contradicts the map, it stops the astronaut, cancels the route and replans from where they stand with what they have left. Everything is recorded and replayed in the browser, with no server, on a ROS 2 backbone. It is a prototype that replays recorded runs with simulated data, not a live mission."
+      "Planificador de misión y visor 3D de superficie marciana para NASA Space Apps 2026 (equipo «Houston, We Have a Bug!»). Usa terreno orbital real de la NASA y el USGS en el cráter Jezero, guarda su incertidumbre y propone rutas rápidas o seguras que comprueban tiempo, energía y oxígeno de ida, trabajo y vuelta, con reserva. Si una observación contradice el mapa, detiene al astronauta, cancela la ruta y replanifica desde donde está con lo que le queda. Todo se graba y se reproduce en el navegador, sin servidor, con ROS 2 detrás. Global Nominee del NASA Space Apps Challenge 2026.",
+      "Mission planner and 3D viewer for the Martian surface, built for NASA Space Apps 2026 (team “Houston, We Have a Bug!”). It uses real NASA and USGS orbital terrain at Jezero crater, keeps its uncertainty and proposes fast or safe routes that check time, energy and oxygen for the way out, the work and the way back, with a reserve. When an observation contradicts the map, it stops the astronaut, cancels the route and replans from where they stand with what they have left. Everything is recorded and replayed in the browser, with no server, on a ROS 2 backbone. Global Nominee of the NASA Space Apps Challenge 2026."
     ),
     tags: ["Python", "TypeScript", "ROS 2", "Three.js", "NASA Mars data", t("Planificación de rutas", "Route Planning"), t("Simulación 3D", "3D Simulation")],
     mediaLado: true,
@@ -977,12 +977,19 @@ export const certifications = {
           issuer: t("MathWorks", "MathWorks"),
           href: "https://matlabacademy.mathworks.com/progress/share/certificate.html?id=34b26b0a-037d-44df-98b7-54308746dc96&",
         },
+        {
+          // La quinta estrella de la medalla. Reconocimiento de participacion del
+          // reto de noviembre de 2026; el PDF va en /public/docs.
+          title: t("Galactic Problem Solver", "Galactic Problem Solver"),
+          issuer: t("NASA Space Apps Challenge 2026", "NASA Space Apps Challenge 2026"),
+          href: "/docs/nasa-space-apps-2026-certificado.pdf",
+        },
       ],
     },
     {
       // Tercera constelacion, con el mismo motivo (Jorge, 08-12-2026): un
       // trofeo. El enlace lleva a la tesis en el repositorio de la universidad.
-      label: t("Premios", "Awards"),
+      label: t("Menciones y premios", "Mentions and awards"),
       figure: "trofeo",
       items: [
         {
@@ -994,13 +1001,6 @@ export const certifications = {
           title: t("Tesis laureada", "Laureate thesis"),
           issuer: t("Universitaria Agustiniana · Ingeniería Mecatrónica", "Universitaria Agustiniana · Mechatronics Engineering"),
           href: "https://repositorio.uniagustiniana.edu.co/items/960b1ce3-dcc7-4852-acca-996a1812a203",
-        },
-        {
-          // El tercer hueco que el trofeo dejaba libre. Reconocimiento de
-          // participacion del reto de noviembre de 2026; el PDF va en /public/docs.
-          title: t("Galactic Problem Solver", "Galactic Problem Solver"),
-          issuer: t("NASA Space Apps Challenge 2026", "NASA Space Apps Challenge 2026"),
-          href: "/docs/nasa-space-apps-2026-certificado.pdf",
         },
       ],
     },

@@ -4,7 +4,7 @@ import { gsap, prefersReducedMotion } from "../lib/anim";
 import { REPOSO_MEDIDO, heroBase, recalcularHeroBase } from "../lib/stagePose";
 import { MITADES } from "../lib/curvaInfinito";
 import { precargarPista, useMusic } from "../lib/music";
-import { gpuFallo, useGpuFallo } from "../lib/gpu";
+import { gpuFallo, perfil, redCara, useGpuFallo } from "../lib/gpu";
 
 // El infinito es SVG y se dibuja sin tocar WebGL. El agujero negro llega
 // despues, mientras el contador sube, para no bloquear el primer pintado.
@@ -502,10 +502,22 @@ export default function Loader({ onWarm, onEnter, onDone, onReady, onMorph, espe
     // El codigo de los lienzos: el agujero (que trae three y r3f) y el lienzo
     // compartido de las vistas 3D de mas abajo, que asi ya esta descargado
     // cuando le llegue el turno.
-    Promise.all([import("./BlackHole"), import("../three/ViewCanvas")]).then(si("codigo"), si("codigo"));
+    const codigo = Promise.all([import("./BlackHole"), import("../three/ViewCanvas")]);
+    codigo.then(si("codigo"), si("codigo"));
     // La pista suena al pulsar la cinta: tiene que estar ya decodificada. Si
     // falla, no bloquea (el reproductor deja reintentar).
-    precargarPista().then(si("musica"), si("musica"));
+    // Pesa 2,3 MB (un tercio de lo que baja la pagina) y pedida a la vez que el
+    // codigo 3D le quitaba la red: en 4G lenta llegaba a los 19 s y retrasaba
+    // todo lo demas. Ahora se pide cuando el codigo ya llego. En telefono, con
+    // memoria justa o con datos caros tampoco se espera a ella para el 100 %:
+    // sigue bajando detras, y si se pulsa la cinta antes, el reproductor
+    // espera a la misma descarga (`cargarPista` en lib/music.jsx).
+    const detras = perfil.movil || perfil.memoriaBaja || redCara();
+    codigo.catch(() => {}).then(() => {
+      if (!vivo) return undefined;
+      if (detras) marcar("musica");
+      return precargarPista().then(si("musica"), si("musica"));
+    });
     const tope = setTimeout(() => {
       if (!vivo) return;
       if (import.meta.env.DEV) console.warn("[carga] tope alcanzado", { ...hitos.current });

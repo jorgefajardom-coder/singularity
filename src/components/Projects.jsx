@@ -475,9 +475,9 @@ export default function Projects() {
                         quieto si el visitante pide menos movimiento). */}
                     {lado?.href ? (
                       <a className="proj__lado proj__lado--demo" href={asset(lado.href)} target="_blank" rel="noreferrer noopener">
-                        {lado.video && isOpen && !prefersReducedMotion() ? (
-                          <video src={asset(lado.video)} poster={asset(lado.src)} autoPlay muted loop playsInline
-                            preload="auto" aria-label={lado.alt ? tr(lado.alt) : name} />
+                        {lado.video && isOpen && !prefersReducedMotion() && !(lado.videoMovil && redCara()) ? (
+                          <video src={asset(perfil.movil && lado.videoMovil ? lado.videoMovil : lado.video)} poster={asset(lado.src)} autoPlay muted loop playsInline
+                            preload={perfil.movil ? "metadata" : "auto"} aria-label={lado.alt ? tr(lado.alt) : name} />
                         ) : (
                           <Placeholder src={lado.src} alt={lado.alt ? tr(lado.alt) : name} />
                         )}

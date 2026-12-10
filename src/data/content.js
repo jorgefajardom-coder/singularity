@@ -832,6 +832,8 @@ export const projects = [
       // El selector de zonas del visor, grabado en el visor real: el globo de
       // Marte pasa por las seis zonas (sin sonido, 2,8 MB).
       video: "/videos/nasa-gods-eye-zonas.mp4",
+      // En teléfono: 640 px a 24 fps, 0,3 MB en vez de 2,8. Con datos caros o ahorro de datos, solo el póster.
+      videoMovil: "/videos/nasa-gods-eye-zonas-movil.mp4",
       href: "https://jorgefajardom-coder.github.io/NASA-GODS-EYE-/",
       cta: t("Abrir el visor", "Open the viewer"),
       alt: t("El globo de Marte del visor girando por las seis zonas de misión, con la tarjeta de cada una: Jezero, Gale, Meridiani Planum y más", "The viewer's Mars globe turning through the six mission zones, with each one's card: Jezero, Gale, Meridiani Planum and more"),

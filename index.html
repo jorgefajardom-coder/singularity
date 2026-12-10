@@ -2,13 +2,25 @@
 <html lang="es">
   <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEPMWGS8VT"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
       gtag('config', 'G-VEPMWGS8VT');
+      // El script de Google pesa 180 kB y compite con la carga: se pide cuando
+      // la pagina ya cargo y el navegador esta libre (los gtag() de arriba
+      // quedan en dataLayer y se envian al llegar).
+      addEventListener('load', function () {
+        var pedir = function () {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VEPMWGS8VT';
+          document.head.appendChild(s);
+        };
+        if (window.requestIdleCallback) requestIdleCallback(pedir, { timeout: 4000 });
+        else setTimeout(pedir, 2000);
+      });
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

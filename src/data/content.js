@@ -695,23 +695,26 @@ export const projects = [
   },
   {
     category: "design",
-    name: t("Microturbina Wren MW54 · anatomía", "Wren MW54 micro-turbine · anatomy"),
+    name: t("Microturbina Wren MW54 · visor 3D y simulador", "Wren MW54 micro-turbine · 3D viewer and simulator"),
     year: "2026",
-    // Pagina aparte (public/lab/mw54/), generada en el repo mw54-anatomy: su
-    // WebGL y su bucle no compiten con las escenas de esta pagina.
-    href: "/lab/mw54/",
-    hrefLabel: t("Abrir la figura interactiva", "Open the interactive figure"),
+    // La demo va primero. Vive en su propio repositorio y su propia pagina
+    // (antes habia una copia en public/lab/mw54/, retirada el 09-12-2026).
+    href: "https://jorgefajardom-coder.github.io/mw54-microturbina/",
+    hrefLabel: t("Abrir el visor", "Open the viewer"),
+    links: [
+      { href: "https://github.com/jorgefajardom-coder/mw54-microturbina", label: t("Ver el repositorio", "View the repository") },
+    ],
     desc: t(
-      "Figura isométrica interactiva de una microturbina de aeromodelismo: Ø87 mm, compresor radial de 54 mm y 160.000 rpm. Se despieza a lo largo del eje, simula el montaje en el orden real, arranca con la bujía y muestra el aire entrando por la toma y el chorro caliente saliendo por la tobera. Una tabla compara en vivo la temperatura de cada pieza con su límite de servicio y su punto de fusión: por eso el aluminio sólo vive delante y detrás manda el Inconel.",
-      "Interactive isometric figure of a model-aircraft micro-turbine: Ø87 mm, 54 mm radial compressor and 160,000 rpm. It comes apart along its axis, simulates assembly in the real order, starts on its glow plug and shows air entering the intake and the hot jet leaving the nozzle. A live table compares each part's temperature with its service limit and melting point: that is why aluminium only lives at the front and Inconel rules the back."
+      "La microturbina Wren MW54 según sus planos, instalada en una maqueta 1:7 de un entrenador a reacción. Se monta y se despieza pieza a pieza, y tiene tren retráctil con compuertas, cabina en tándem con mandos que se mueven, mezcla de combustible, cámara de combustión y un mapa de calor de materiales. Incluye un simulador de vuelo con palancas táctiles para celular y soporte para mando de juego. A escala real y con sus motores en despiece: el concepto SR-72 de Lockheed Martin, el F-22 Raptor, el F-14 Tomcat y el SR-71 Blackbird.",
+      "The Wren MW54 micro-turbine built from its plans and installed in a 1:7 model of a jet trainer. It assembles and comes apart piece by piece, with retractable gear and doors, a tandem cockpit with moving controls, fuel mixture, a combustion chamber and a live materials heat map. It includes a flight simulator with touch sticks for phones and gamepad support. At full scale and with their engines in exploded view: the Lockheed Martin SR-72 concept, the F-22 Raptor, the F-14 Tomcat and the SR-71 Blackbird."
     ),
-    tags: [t("Análisis de materiales", "Materials Analysis"), t("Termodinámica", "Thermodynamics"), "SVG", "WebGL", t("Despiece", "Exploded View")],
+    tags: ["Blender", "Three.js", "WebGL", t("Simulador de vuelo", "Flight Simulator"), t("Despiece", "Exploded View"), t("Análisis de materiales", "Materials Analysis")],
     mediaLado: true,
     media: [{
-      src: "/images/mw54-anatomia.webp",
-      href: "/lab/mw54/",
-      cta: t("Abrir la figura interactiva", "Open the interactive figure"),
-      alt: t("La microturbina MW54 en su banco de ensayo, con el aire entrando por la toma y el chorro saliendo por la tobera", "The MW54 micro-turbine on its test bench, with air entering the intake and the jet leaving the nozzle"),
+      src: "/images/mw54-microturbina.webp",
+      href: "https://jorgefajardom-coder.github.io/mw54-microturbina/",
+      cta: t("Abrir el visor", "Open the viewer"),
+      alt: t("El entrenador a reacción Hawk a escala 1:7 con la microturbina MW54, a medio montar sobre la pista del visor", "The 1:7 Hawk jet trainer with the MW54 micro-turbine, half assembled on the viewer's runway"),
     }],
   },
   {
